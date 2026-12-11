@@ -275,6 +275,12 @@ li.sv>span:first-child{color:var(--sub)}.svm{font-style:normal;font-size:.8em;co
 @media(max-width:900px){.undo{bottom:100px}}
 .paid{margin-top:18px;background:var(--pn);border:1.5px solid var(--line);border-radius:14px}.paid>summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px;list-style:none}.paid>summary::-webkit-details-marker{display:none}.paid>summary small{color:var(--sub);font-weight:600;margin-left:6px}
 .prow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}.prow .pi{flex:1;min-width:0}.prow .pi b{font-size:17px}.prow .pi div{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .pa{font-weight:800;white-space:nowrap}.prow button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px}
+.soldbox{margin-top:26px;background:var(--pn);border:1.5px solid var(--line);border-radius:14px;padding:0 16px}
+.soldbox>summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}.soldbox>summary::-webkit-details-marker{display:none}
+.soldbox .st{font-size:20px;font-weight:900}.soldbox .sc{font-size:15px;font-weight:700;color:var(--sub)}.soldbox .sc.on{color:#C42B2B}
+.soldbox .arr{margin-left:auto;font-size:15px;font-weight:800;border:1.5px solid var(--line);border-radius:10px;padding:8px 14px}
+.soldbox[open] .arr{font-size:0}.soldbox[open] .arr::after{content:'닫기';font-size:15px}
+.soldbox[open]{padding-bottom:16px}.soldbox .lead{margin-top:0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--pn);font-weight:700;font-size:19px;padding:12px 22px;border-radius:99px;z-index:25;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 @media(max-width:900px){.toast{bottom:112px}}
@@ -490,9 +496,9 @@ li.sv>span:first-child{color:var(--sub)}.svm{font-style:normal;font-size:.8em;co
   <div id="oMap"><div class="floor" id="oFloor"></div><div class="flg"><span><i></i>빈 자리</span><span><i class="n"></i>새 주문 (조리 중)</span><span><i class="s"></i>음식 나감 (계산 전)</span><span><i class="c"></i>직원 호출</span><span>자리를 누르면 주문 확인 · 수정 · 계산 · 주문 넣기</span></div></div>
   <div class="ogrid" id="orders"></div>
   <div id="oPaid"></div>
-  <h2>메뉴 품절 관리</h2>
+  <details class="soldbox" id="soldBox"><summary><span class="st">메뉴 품절 관리</span><span class="sc" id="soldCnt"></span><span class="arr">열기</span></summary>
   <p class="lead">품절로 바꾸면 손님 화면에서 바로 주문이 막혀요.</p>
-  <div class="sgrid" id="sold"></div>
+  <div class="sgrid" id="sold"></div></details>
   <p class="foot" id="ownFoot"></p>
 </section>
 
@@ -732,6 +738,8 @@ const stName={new:'새 주문',served:'음식 나감',paid:'계산 완료'};
 async function setSt(id,to){const o=(board.orders||[]).find(x=>x.id==id)||(board.paid||[]).find(x=>x.id==id);const prev=o?o.status:null;await api.setStatus(id,to);
   if(o&&prev&&prev!==to)undoBar(oLabel(o)+' '+stName[to],[{id:o.id,prev}])}
 let paidOpen=false;
+document.addEventListener('toggle',e=>{if(e.target.id==='soldBox')try{localStorage.setItem(KEY+'-sold',e.target.open?'1':'0')}catch(x){}},true);
+window.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem(KEY+'-sold')==='1')$('#soldBox').open=true}catch(x){}});
 function paidHTML(){const ps=(board.paid||board.orders.filter(o=>o.status==='paid')).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   if(!ps.length)return'';
   return`<details class="paid"${paidOpen?' open':''}><summary>오늘 계산 완료 ${ps.length}건<small>잘못 눌렀으면 여기서 되돌려요</small></summary>${ps.map(o=>`<div class="prow"><div class="pi"><b>${oLabel(o)}</b> <small>${hhmm(o.created_at)}</small><div>${o.items.map(i=>esc(i.name)+' '+(+i.qty)).join(' · ')}</div></div><span class="pa">${won(o.total)}</span><button data-rv="${+o.id}" data-to="served">계산 전으로</button></div>`).join('')}</details>`}
@@ -859,6 +867,7 @@ function renderOwner(){paintVoice();
   $('#orders').innerHTML=list.length?list.map(o=>{const srv=o.status==='served';
     return`<div class="ord ${srv?'srv':'new'}"><div class="hd">${+o.table_no>50?`<span class="tb">${tLabel(o.table_no)}</span>`:`<span class="tb">${+o.table_no}</span><span>번 테이블</span>`}${o.seat?`<span>· ${+o.seat}번 자리</span>`:''}<span class="st">${srv?'음식 나감':'새 주문'}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}<span class="tm">${tick(o.created_at,' 전')}</span></div><ul>${o.items.map(i=>`<li class="${i.served_at?'sv':''}"><span>${esc(i.name)}${i.served_at?' <em class="svm">나감</em>':''}</span><span>${+i.qty}개</span></li>`).join('')}</ul><div class="ft">${won(o.total)}<button class="ed" data-ed="${+o.id}">수정</button><button data-f="${+o.id}" data-to="${srv?'paid':'served'}">${srv?'계산 완료':'음식 나감'}</button></div></div>`}).join('')
     :'<div class="empty">아직 들어온 주문이 없어요.</div>';
+  {const n=MENU.filter(m=>m.so).length;$('#soldCnt').textContent=n?'품절 '+n+'개':'모두 판매 중';$('#soldCnt').classList.toggle('on',n>0)}
   $('#sold').innerHTML=MENU.map(m=>`<button data-so="${esc(m.id)}" class="${m.so?'so':''}">${esc(m.n)}<span>${m.so?'품절':'판매 중'}</span></button>`).join('');
 }
 function renderKitchen(){paintVoice();
