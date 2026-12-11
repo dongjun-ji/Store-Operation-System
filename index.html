@@ -40,15 +40,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #kit .snav a.on{background:#F3EEE8;color:#171513}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .kord{background:#FBFAF7;color:#191919;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;border:4px solid transparent}
-.kord.warn{border-color:#F0A02B}.kord.late{border-color:#E8412A}
+.kord.warn{border-color:#F0A02B;background:#FFE6B8}.kord.late{border-color:#E8412A;background:#FFCFC5}
+.kord.warn li,.kord.late li{border-bottom-color:rgba(0,0,0,.14)}.kord.warn li button.si,.kord.late li button.si{background:#fffdf8}.kord.warn li.sv button.si,.kord.late li.sv button.si{background:#1D8656}
+.kord.warn li.sv .kn,.kord.warn li.sv .kq,.kord.late li.sv .kn,.kord.late li.sv .kq{color:rgba(0,0,0,.35)}
 .kord .kh{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
 .kord .kt{font-size:46px;font-weight:900;line-height:1}
 .kord .kt small{font-size:22px;font-weight:700;margin-left:2px}
+.tk{font-variant-numeric:tabular-nums}
 .kord .ke{margin-left:auto;font-size:18px;font-weight:700;color:#6e6e6e;white-space:nowrap}
 .kord.warn .ke{color:#B86E00}.kord.late .ke{color:#C42B2B}
 .kord ul{list-style:none;margin:0 0 14px;padding:0}
 .kord li{display:flex;justify-content:space-between;gap:10px;font-size:27px;font-weight:900;line-height:1.3;padding:8px 0;border-bottom:1.5px dashed #ddd}
-.kord li span:last-child{white-space:nowrap;color:#E8512A}
+.kord li{align-items:center}.kord li .kn{flex:1}.kord li .kq{white-space:nowrap;color:#E8512A}
+.kord li button.si{margin:0;min-height:52px;min-width:96px;padding:0 14px;border-radius:12px;font-size:20px;background:#fff;color:#1D8656;border:2.5px solid #1D8656;flex:none}
+.kord li.sv .kn,.kord li.sv .kq{color:#b5b5b5;text-decoration:line-through}.kord li.sv button.si{background:#1D8656;color:#fff}
+li.sv>span:first-child{color:var(--sub)}.svm{font-style:normal;font-size:.8em;color:var(--ok);font-weight:800;margin-left:4px}
 .kord button{margin-top:auto;min-height:64px;border-radius:14px;background:#1D8656;color:#fff;font-weight:900;font-size:24px}
 .kord.cx{background:#3A1712;color:#FFD9CF;border-color:#E8412A}
 .kord.cx li{text-decoration:line-through;border-color:#6b3329}.kord.cx li span:last-child{color:#FFB4A2}
@@ -264,6 +270,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .done h3{font-size:42px;font-weight:900;margin:20px 0 8px;letter-spacing:-.02em}
 .done p{font-size:22px;color:var(--sub);margin:0 0 30px}
 .done button{min-height:72px;padding:0 56px;border-radius:16px;background:var(--ink);color:var(--pn);font-weight:900;font-size:22px}
+.undo{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:24px;z-index:26;display:flex;align-items:center;gap:14px;background:#191919;color:#fff;font-weight:800;font-size:19px;padding:10px 10px 10px 22px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.undo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.undo button{flex:none;min-height:52px;padding:0 20px;border-radius:12px;background:#FFC24A;color:#191919;font-weight:900;font-size:19px}
+@media(max-width:900px){.undo{bottom:100px}}
+.paid{margin-top:18px;background:var(--pn);border:1.5px solid var(--line);border-radius:14px}.paid>summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:17px;list-style:none}.paid>summary::-webkit-details-marker{display:none}.paid>summary small{color:var(--sub);font-weight:600;margin-left:6px}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}.prow .pi{flex:1;min-width:0}.prow .pi b{font-size:17px}.prow .pi div{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .pa{font-weight:800;white-space:nowrap}.prow button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:15px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--pn);font-weight:700;font-size:19px;padding:12px 22px;border-radius:99px;z-index:25;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 @media(max-width:900px){.toast{bottom:112px}}
@@ -344,6 +355,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .tdf{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
 .tdf button{min-height:48px;padding:0 14px;border-radius:10px;font-weight:700}
 .tdf .ed{margin-left:auto;border:1.5px solid var(--line)}.tdf button[data-st]{background:var(--ok);color:#fff}.tdf button[data-to="paid"]{background:var(--ink);color:var(--pn)}
+.tdf{flex-wrap:wrap}.tdf button{white-space:nowrap}.tdf button.un{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:520px){.tdf:has(.un){row-gap:8px}.tdf:has(.un)>.ed{margin-left:auto}.tdf:has(.un) button{padding:0 11px}}
 .tcall{display:flex;align-items:center;gap:10px;background:#c62828;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;margin:0 0 10px}.tcall button{margin-left:auto;background:#fff;color:#c62828;border-radius:9px;min-height:42px;padding:0 14px;font-weight:900}
 .osec{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.osec button{min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:700}.osec button.on{background:var(--ink);color:var(--pn);border-color:var(--ink)}
 .opts.sm button{min-height:64px;font-size:18px}
@@ -476,6 +489,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   <div id="calls"></div>
   <div id="oMap"><div class="floor" id="oFloor"></div><div class="flg"><span><i></i>빈 자리</span><span><i class="n"></i>새 주문 (조리 중)</span><span><i class="s"></i>음식 나감 (계산 전)</span><span><i class="c"></i>직원 호출</span><span>자리를 누르면 주문 확인 · 수정 · 계산 · 주문 넣기</span></div></div>
   <div class="ogrid" id="orders"></div>
+  <div id="oPaid"></div>
   <h2>메뉴 품절 관리</h2>
   <p class="lead">품절로 바꾸면 손님 화면에서 바로 주문이 막혀요.</p>
   <div class="sgrid" id="sold"></div>
@@ -494,6 +508,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   <div id="lCalls"></div>
   <div class="floor" id="lFloor"></div>
   <div id="lList"></div>
+  <div id="lPaid"></div>
 </section>
 
 <section id="sal" hidden>
@@ -520,6 +535,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   <button id="doneBtn">확인</button>
 </div>
 <div class="toast" id="toast"></div>
+<div class="undo" id="undo" hidden><span></span><button type="button">되돌리기</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-bowl" viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="32" ry="4" fill="#0001"/><path d="M10 48h80c0 22-18 36-40 36S10 70 10 48z" fill="#3b3b3b"/><path d="M14 53h72c-2 4-4 7-7 10H21c-3-3-5-6-7-10z" fill="#4d4d4d"/><ellipse cx="50" cy="48" rx="40" ry="10" fill="var(--soup,#d9b98c)"/><path d="M22 47c8-5 16 3 24-2s16 3 24-2 10 1 12 2M24 51c8-4 16 3 24-1s16 3 26-2" fill="none" stroke="var(--nd,#b48a60)" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="44" r="3" fill="#5c9b4a"/><circle cx="38" cy="45" r="2.4" fill="#5c9b4a"/></symbol>
@@ -576,14 +592,18 @@ const LiveAPI={
   async signedIn(){const{data}=await sb.auth.getSession();return !!data.session},
   async login(e,p){ok(await sb.auth.signInWithPassword({email:e,password:p}))},
   async logout(){await sb.auth.signOut()},
-  async board(){
-    const orders=ok(await sb.from('orders').select('id,table_no,status,total,created_at,changed_at,seat,order_items(id,name,qty,unit_price,menu_id)').in('status',['new','served']).order('created_at',{ascending:false}).limit(100));
-    const cx=ok(await sb.from('orders').select('id,table_no,status,total,created_at,changed_at,seat,order_items(id,name,qty,unit_price,menu_id)').eq('status','canceled').gte('changed_at',new Date(Date.now()-15*60000).toISOString()).limit(30));
+  async board(){try{return await this._board()}catch(e){if(IC.includes('served_at')&&/served_at/.test(e.message||'')){IC=IC.replace(',served_at','');return this._board()}throw e}},
+  async _board(){
+    const orders=ok(await sb.from('orders').select(`id,table_no,status,total,created_at,changed_at,seat,order_items(${IC})`).in('status',['new','served']).order('created_at',{ascending:false}).limit(100));
+    const cx=ok(await sb.from('orders').select(`id,table_no,status,total,created_at,changed_at,seat,order_items(${IC})`).eq('status','canceled').gte('changed_at',new Date(Date.now()-15*60000).toISOString()).limit(30));
     const calls=ok(await sb.from('calls').select('id,table_no,created_at').eq('done',false).order('created_at',{ascending:false}));
-    return{orders:orders.map(o=>({...o,items:o.order_items||[]})),canceled:cx.map(o=>({...o,items:o.order_items||[]})),calls}},
-  async today(){
+    const d0=new Date();d0.setHours(0,0,0,0);
+    const paid=ok(await sb.from('orders').select(`id,table_no,status,total,created_at,changed_at,seat,order_items(${IC})`).eq('status','paid').gte('created_at',d0.toISOString()).order('created_at',{ascending:false}).limit(40));
+    return{orders:orders.map(o=>({...o,items:o.order_items||[]})),canceled:cx.map(o=>({...o,items:o.order_items||[]})),calls,paid:paid.map(o=>({...o,items:o.order_items||[]}))}},
+  async today(){try{return await this._today()}catch(e){if(IC.includes('served_at')&&/served_at/.test(e.message||'')){IC=IC.replace(',served_at','');return this._today()}throw e}},
+  async _today(){
     const d=new Date();d.setHours(0,0,0,0);
-    const orders=ok(await sb.from('orders').select('id,table_no,status,total,created_at,changed_at,seat,order_items(id,name,qty,unit_price,menu_id)').gte('created_at',d.toISOString()).neq('status','canceled').order('created_at',{ascending:false}).limit(300));
+    const orders=ok(await sb.from('orders').select(`id,table_no,status,total,created_at,changed_at,seat,order_items(${IC})`).gte('created_at',d.toISOString()).neq('status','canceled').order('created_at',{ascending:false}).limit(300));
     const calls=ok(await sb.from('calls').select('id,table_no,created_at').eq('done',false).order('created_at',{ascending:false}));
     return{orders:orders.map(o=>({...o,items:o.order_items||[]})),calls}},
   async range(from,to){let all=[],i=0;
@@ -595,6 +615,7 @@ const LiveAPI={
   async delExpense(id){ok(await sb.from('expenses').delete().eq('id',id))},
   async slips(from,to){return ok(await sb.from('sales_slips').select('day,card,cash,transfer,etc,guests,memo').gte('day',ymd(from)).lt('day',ymd(to)))},
   async saveSlip(x){ok(await sb.from('sales_slips').upsert({...x,updated_at:new Date().toISOString()},{onConflict:'day'}))},
+  async serveItem(oid,key,on){ok(await sb.from('order_items').update({served_at:on?new Date().toISOString():null}).eq('id',key))},
   async setStatus(id,st){ok(await sb.from('orders').update({status:st}).eq('id',id))},
   async editOrder(id,keep,add){return ok(await sb.rpc('edit_order',{p_order:id,p_keep:keep,p_add:add}))},
   async cancelOrder(id){ok(await sb.rpc('cancel_order',{p_order:id}))},
@@ -642,7 +663,7 @@ const DemoAPI={
   async signedIn(){try{return sessionStorage.getItem(KEY+'-ok')==='1'}catch(e){return DemoAPI._ok}},
   async login(){DemoAPI._ok=true;try{sessionStorage.setItem(KEY+'-ok','1')}catch(e){}},
   async logout(){DemoAPI._ok=false;try{sessionStorage.removeItem(KEY+'-ok')}catch(e){}},
-  async board(){load();const t=Date.now()-15*60000;return{orders:db.orders.filter(o=>o.status==='new'||o.status==='served'),canceled:db.orders.filter(o=>o.status==='canceled'&&new Date(o.changed_at)>=t),calls:db.calls}},
+  async board(){load();const t=Date.now()-15*60000;const d0=new Date();d0.setHours(0,0,0,0);return{orders:db.orders.filter(o=>o.status==='new'||o.status==='served'),canceled:db.orders.filter(o=>o.status==='canceled'&&new Date(o.changed_at)>=t),calls:db.calls,paid:db.orders.filter(o=>o.status==='paid'&&new Date(o.created_at)>=d0)}},
   async today(){load();const d=new Date();d.setHours(0,0,0,0);return{orders:db.orders.filter(o=>new Date(o.created_at)>=d&&o.status!=='canceled'),calls:db.calls}},
   async range(from,to){load();const real=db.orders.filter(o=>{const t=new Date(o.created_at);return t>=from&&t<to&&o.status!=='canceled'});return real.concat(demoSales(from,to))},
   async expenses(from,to){load();const a=ymd(from),b=ymd(to);const real=(db.expenses||[]).filter(e=>e.spent_on>=a&&e.spent_on<b);return real.concat(demoExpenses(from,to)).sort((x,y)=>y.spent_on.localeCompare(x.spent_on))},
@@ -651,6 +672,7 @@ const DemoAPI={
   async slips(from,to){load();const a=ymd(from),b=ymd(to),real=Object.values(db.slips||{}).filter(x=>x.day>=a&&x.day<b);
     return real.concat(demoSlips(from,to).filter(d=>!real.some(r=>r.day===d.day)))},
   async saveSlip(x){load();db.slips=db.slips||{};db.slips[x.day]={...x};save()},
+  async serveItem(oid,key,on){load();const o=db.orders.find(x=>x.id===oid);const i=o&&o.items[key];if(i){i.served_at=on?new Date().toISOString():null;save()}},
   async setStatus(id,st){load();const o=db.orders.find(x=>x.id===id);if(o)o.status=st;save()},
   async editOrder(id,keep,add){load();const o=db.orders.find(x=>x.id===id);if(!o||!['new','served'].includes(o.status))throw new Error('계산이 끝났거나 취소된 주문은 고칠 수 없어요');
     let its=o.items.map((i,k)=>{const c=keep.find(x=>x.item===k);return c?{...i,qty:c.qty}:i}).filter(i=>i.qty>0);
@@ -704,6 +726,16 @@ function renderCart(){const{n,t}=cartInfo();
   const mb=$('#mBtn');mb.disabled=!n||busy;mb.textContent=n?`${n}개 · ${won(t)} 주문 확인`:'메뉴를 골라 주세요'}
 function renderCust(){renderRail();renderGrid();renderCart()}
 
+let ut;function undoBar(msg,list){const e=$('#undo');e.querySelector('span').textContent=msg;e.hidden=false;clearTimeout(ut);ut=setTimeout(()=>{e.hidden=true},10000);
+  e.querySelector('button').onclick=async()=>{clearTimeout(ut);e.hidden=true;try{for(const x of list)await api.setStatus(x.id,x.prev);toast('되돌렸어요')}catch(err){console.error(err);toast('되돌리지 못했어요. 다시 해 주세요')}await loadStaff()}}
+const stName={new:'새 주문',served:'음식 나감',paid:'계산 완료'};
+async function setSt(id,to){const o=(board.orders||[]).find(x=>x.id==id)||(board.paid||[]).find(x=>x.id==id);const prev=o?o.status:null;await api.setStatus(id,to);
+  if(o&&prev&&prev!==to)undoBar(oLabel(o)+' '+stName[to],[{id:o.id,prev}])}
+let paidOpen=false;
+function paidHTML(){const ps=(board.paid||board.orders.filter(o=>o.status==='paid')).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(!ps.length)return'';
+  return`<details class="paid"${paidOpen?' open':''}><summary>오늘 계산 완료 ${ps.length}건<small>잘못 눌렀으면 여기서 되돌려요</small></summary>${ps.map(o=>`<div class="prow"><div class="pi"><b>${oLabel(o)}</b> <small>${hhmm(o.created_at)}</small><div>${o.items.map(i=>esc(i.name)+' '+(+i.qty)).join(' · ')}</div></div><span class="pa">${won(o.total)}</span><button data-rv="${+o.id}" data-to="served">계산 전으로</button></div>`).join('')}</details>`}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('paid'))paidOpen=e.target.open},true);
 let tt;function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1300)}
 const scrim=$('#scrim'),dlg=$('#dlg');
 const open=(h,fn)=>{dlg.innerHTML=h;dlg.onclick=fn;scrim.classList.add('open');dlg.querySelector('button')?.focus()};
@@ -751,6 +783,8 @@ $('#hisBtn').onclick=async()=>{let rows;try{rows=await api.history(table)}catch(
 let board={orders:[],canceled:[],calls:[]},seen=new Set(),firstBoard=true,actx=null,view=null,armed=false,wake=null;
 const ago=at=>{const m=Math.floor((Date.now()-new Date(at))/60000);return m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 전'};
 const mins=at=>Math.floor((Date.now()-new Date(at))/60000);
+const el=at=>{const t=Math.max(0,Math.floor((Date.now()-new Date(at))/1000));return Math.floor(t/60)+'분 '+String(t%60).padStart(2,'0')+'초'};
+const tick=(at,suf='')=>`<span class="tk" data-at="${esc(at)}" data-suf="${esc(suf)}">${el(at)}${suf}</span>`;
 const hhmm=at=>{const d=new Date(at);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 // 알림음: '딩-동' 두 음을 세 번, 최대 음량 (태블릿 미디어 볼륨도 최대로)
 function beep(){if(!actx)return;try{const t0=actx.currentTime+.02,comp=actx.createDynamicsCompressor(),mg=actx.createGain();mg.gain.value=1;comp.connect(mg).connect(actx.destination);
@@ -773,6 +807,8 @@ const tName=n=>+n>50?tLabel(n):(+n)+'번 테이블';
 const oLabel=o=>tLabel(o.table_no)+(o.seat?'-'+o.seat:'');
 const oName=o=>tName(o.table_no)+(o.seat?' '+o.seat+'번 자리':'');
 const oSpeak=o=>(+o.table_no>50?tLabel(o.table_no):(+o.table_no)+'번 테이블')+(o.seat?' '+o.seat+'번 자리':'');
+let IC='id,name,qty,unit_price,menu_id,served_at';
+const iKey=(o,i)=>i.id??o.items.indexOf(i);
 const isChanged=o=>o.changed_at&&o.status!=='canceled';
 const kitchenOrders=()=>board.orders.filter(o=>o.status==='new'&&o.items.some(isKitchen)).sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));
 async function loadStaff(){if(!view)return;
@@ -807,12 +843,13 @@ function floorHTML(){
     let body='';
     if(os.length){const first=os.reduce((a,o)=>new Date(o.created_at)<new Date(a.created_at)?o:a);
       const lines=os.flatMap(o=>o.items),tot=os.reduce((a,o)=>a+(+o.total||0),0);
-      body=`<span class="am">${won(tot)}</span><span class="tm">${hhmm(first.created_at)} · ${mins(first.created_at)}분</span><span class="it">${esc(lines[0]?lines[0].name:'')}${lines.length>1?' 외 '+(lines.length-1):''}</span>`}
+      body=`<span class="am">${won(tot)}</span><span class="tm">${tick(first.created_at)}</span><span class="it">${esc(lines[0]?lines[0].name:'')}${lines.length>1?' 외 '+(lines.length-1):''}</span>`}
     const bd=call?'<span class="bd c">호출</span>':os.length?(isNew?'<span class="bd n">새 주문</span>':'<span class="bd s">음식 나감</span>'):'';
     return`<button class="fc ${cls}" data-tb="${no}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${tName(no)}"><span class="no">${no>50?tLabel(no):no}</span>${body}${bd}${os.some(isChanged)?'<span class="chg">변경됨</span>':''}</button>`}).join('')}
 function paintVoice(){document.querySelectorAll('[data-voice]').forEach(b=>{b.textContent='음성 안내 '+(voiceOn()?'켬':'끔');b.classList.toggle('on',voiceOn())})}
 let ownView=(()=>{try{return localStorage.getItem(KEY+'-ov')||'map'}catch(e){return'map'}})();
 function renderOwner(){paintVoice();
+  $('#oPaid').innerHTML=paidHTML();
   $('#oFloor').innerHTML=floorHTML();$('#oMap').hidden=ownView!=='map';$('#orders').hidden=ownView==='map';
   document.querySelectorAll('#oView button').forEach(b=>b.classList.toggle('on',b.dataset.v===ownView));
   $('#ownFoot').textContent=LIVE?'새 주문과 직원 호출은 자동으로 뜨고 알림음이 나요. 계산이 끝나면 "계산 완료"를 눌러 주세요.':'시연 모드라 같은 기기, 같은 브라우저 안에서만 주문이 넘어옵니다. config.js에 Supabase 정보를 넣으면 실제 서버로 동작해요.';
@@ -820,25 +857,27 @@ function renderOwner(){paintVoice();
   $('#calls').innerHTML=board.calls.map(c=>`<div class="alert flash">${+c.table_no}번 테이블 직원 호출 <small>${ago(c.created_at)}</small><button data-c="${+c.id}">확인</button></div>`).join('');
   const list=[...board.orders.filter(o=>o.status==='new'),...board.orders.filter(o=>o.status==='served')];
   $('#orders').innerHTML=list.length?list.map(o=>{const srv=o.status==='served';
-    return`<div class="ord ${srv?'srv':'new'}"><div class="hd">${+o.table_no>50?`<span class="tb">${tLabel(o.table_no)}</span>`:`<span class="tb">${+o.table_no}</span><span>번 테이블</span>`}${o.seat?`<span>· ${+o.seat}번 자리</span>`:''}<span class="st">${srv?'음식 나감':'새 주문'}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}<span class="tm">${ago(o.created_at)}</span></div><ul>${o.items.map(i=>`<li><span>${esc(i.name)}</span><span>${+i.qty}개</span></li>`).join('')}</ul><div class="ft">${won(o.total)}<button class="ed" data-ed="${+o.id}">수정</button><button data-f="${+o.id}" data-to="${srv?'paid':'served'}">${srv?'계산 완료':'음식 나감'}</button></div></div>`}).join('')
+    return`<div class="ord ${srv?'srv':'new'}"><div class="hd">${+o.table_no>50?`<span class="tb">${tLabel(o.table_no)}</span>`:`<span class="tb">${+o.table_no}</span><span>번 테이블</span>`}${o.seat?`<span>· ${+o.seat}번 자리</span>`:''}<span class="st">${srv?'음식 나감':'새 주문'}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}<span class="tm">${tick(o.created_at,' 전')}</span></div><ul>${o.items.map(i=>`<li class="${i.served_at?'sv':''}"><span>${esc(i.name)}${i.served_at?' <em class="svm">나감</em>':''}</span><span>${+i.qty}개</span></li>`).join('')}</ul><div class="ft">${won(o.total)}<button class="ed" data-ed="${+o.id}">수정</button><button data-f="${+o.id}" data-to="${srv?'paid':'served'}">${srv?'계산 완료':'음식 나감'}</button></div></div>`}).join('')
     :'<div class="empty">아직 들어온 주문이 없어요.</div>';
   $('#sold').innerHTML=MENU.map(m=>`<button data-so="${esc(m.id)}" class="${m.so?'so':''}">${esc(m.n)}<span>${m.so?'품절':'판매 중'}</span></button>`).join('');
 }
 function renderKitchen(){paintVoice();
   const list=kitchenOrders();$('#kCnt').textContent=list.length;
   const cxl=kitchenCanceled();
-  $('#kOrders').innerHTML=(list.length||cxl.length)?cxl.map(o=>`<div class="kord cx"><div class="kh"><span class="kt">${+o.table_no>50?oLabel(o):+o.table_no+'<small>번'+(o.seat?'-'+o.seat:'')+'</small>'}</span><span class="ke">주문 취소됨</span></div><ul>${o.items.filter(isKitchen).map(i=>`<li><span>${esc(i.name)}</span><span>${+i.qty}</span></li>`).join('')}</ul><button data-kx="${+o.id}">확인했어요</button></div>`).join('')+list.map(o=>{const m=mins(o.created_at),cls=m>=15?'late':m>=10?'warn':'';
-    return`<div class="kord ${cls}"><div class="kh"><span class="kt">${+o.table_no>50?oLabel(o):+o.table_no+'<small>번'+(o.seat?'-'+o.seat:'')+'</small>'}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}<span class="ke">${m<1?'방금 들어옴':m+'분 지남'}</span></div><ul>${o.items.filter(isKitchen).map(i=>`<li><span>${esc(i.name)}</span><span>${+i.qty}</span></li>`).join('')}</ul><button data-f="${+o.id}" data-to="served">음식 나감</button></div>`}).join('')
+  $('#kOrders').innerHTML=(list.length||cxl.length)?cxl.map(o=>`<div class="kord cx"><div class="kh"><span class="kt">${+o.table_no>50?oLabel(o):+o.table_no+'<small>번'+(o.seat?'-'+o.seat:'')+'</small>'}</span><span class="ke">주문 취소됨</span></div><ul>${o.items.filter(isKitchen).map(i=>`<li><span>${esc(i.name)}</span><span>${+i.qty}</span></li>`).join('')}</ul><button data-kx="${+o.id}">확인했어요</button></div>`).join('')+list.map(o=>{const m=mins(o.created_at),cls=m>=20?'late':m>=15?'warn':'';
+    return`<div class="kord ${cls}"><div class="kh"><span class="kt">${+o.table_no>50?oLabel(o):+o.table_no+'<small>번'+(o.seat?'-'+o.seat:'')+'</small>'}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}<span class="ke">${tick(o.created_at,' 지남')}</span></div><ul>${o.items.filter(isKitchen).map(i=>`<li class="${i.served_at?'sv':''}"><span class="kn">${esc(i.name)}</span><span class="kq">${+i.qty}</span><button class="si" data-si="${+o.id}" data-k="${esc(String(iKey(o,i)))}" aria-label="${esc(i.name)} ${i.served_at?'나감 취소':'나감'}">${i.served_at?'나감 ✓':'나감'}</button></li>`).join('')}</ul><button data-f="${+o.id}" data-to="served">전부 나감</button></div>`}).join('')
     :'<div class="kempty">조리할 주문이 없어요</div>'}
 function renderLive(){
+  $('#lPaid').innerHTML=paidHTML();
   $('#lFloor').innerHTML=floorHTML();
   const os=board.orders,live=os.filter(o=>o.status==='new');
   $('#lCnt').textContent=os.length+'건';$('#lNew').textContent=live.length+'건';$('#lSum').textContent=won(os.reduce((a,o)=>a+(+o.total||0),0));
   $('#lCalls').innerHTML=board.calls.map(c=>`<div class="alert flash">${+c.table_no}번 직원 호출 <small>${ago(c.created_at)}</small><button data-c="${+c.id}">확인</button></div>`).join('');
   const lab={new:'새 주문',served:'음식 나감',paid:'계산 완료'};
-  $('#lList').innerHTML=os.length?os.map(o=>{const st=lab[o.status]?o.status:'new';const next=st==='new'?['served','음식 나감']:st==='served'?['paid','계산 완료']:null;
-    return`<div class="lrow ${st}"><div class="l1"><b>${oLabel(o)}</b><span class="tm">${hhmm(o.created_at)} · ${ago(o.created_at)}</span><span class="pill ${st}">${lab[st]}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}</div><div class="l2">${o.items.map(i=>esc(i.name)+' '+(+i.qty)).join(' · ')}</div><div class="l3">${won(o.total)}${next?`<button class="ed" data-ed="${+o.id}">수정</button><button data-f="${+o.id}" data-to="${next[0]}">${next[1]}</button>`:''}</div></div>`}).join('')
-    :'<div class="lempty">오늘 들어온 주문이 아직 없어요.</div>'}
+  const open=os.filter(o=>o.status!=='paid');
+  $('#lList').innerHTML=open.length?open.map(o=>{const st=lab[o.status]?o.status:'new';const next=st==='new'?['served','음식 나감']:st==='served'?['paid','계산 완료']:null;
+    return`<div class="lrow ${st}"><div class="l1"><b>${oLabel(o)}</b><span class="tm">${hhmm(o.created_at)} · ${tick(o.created_at,' 전')}</span><span class="pill ${st}">${lab[st]}</span>${isChanged(o)?'<span class="chg">변경됨</span>':''}</div><div class="l2">${o.items.map(i=>esc(i.name)+' '+(+i.qty)+(i.served_at?' ✓':'')).join(' · ')}</div><div class="l3">${won(o.total)}${next?`<button class="ed" data-ed="${+o.id}">수정</button><button data-f="${+o.id}" data-to="${next[0]}">${next[1]}</button>`:''}</div></div>`}).join('')
+    :'<div class="lempty">'+(os.length?'계산이 남은 주문이 없어요.':'오늘 들어온 주문이 아직 없어요.')+'</div>'}
 async function staffClick(e){const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('lockb')){await api.logout();view=null;return route()}
   if('sndtest'in b.dataset){armSound();return alarm(['새 주문. 5번 테이블'])}
@@ -847,11 +886,19 @@ async function staffClick(e){const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tb){armSound();return tableDlg(+b.dataset.tb,b.dataset.seat?+b.dataset.seat:0)}
   if(b.dataset.kx){const d=kxSeen();d.push(+b.dataset.kx);try{localStorage.setItem(KX,JSON.stringify(d.slice(-50)))}catch(e){}return renderKitchen()}
   if(b.dataset.ed){const o=board.orders.find(x=>x.id==b.dataset.ed);if(o)editDlg(o);return}
-  if(!b.dataset.c&&!b.dataset.f&&!b.dataset.so)return;
+  if(b.dataset.si){armSound();const o=board.orders.find(x=>x.id==b.dataset.si);if(!o)return;
+    const i=o.items.find(x=>String(iKey(o,x))===b.dataset.k);if(!i)return;const on=!i.served_at,prev=i.served_at;
+    i.served_at=on?new Date().toISOString():null;
+    const done=o.items.filter(isKitchen).every(x=>x.served_at);renderKitchen();
+    try{await api.serveItem(o.id,+b.dataset.k,on);if(done){await api.setStatus(o.id,'served');undoBar(oLabel(o)+' 음식 다 나감',[{id:o.id,prev:'new'}])}}
+    catch(err){console.error(err);i.served_at=prev;renderKitchen();toast(/served_at/.test(err.message||'')?'메뉴별 나감은 DB 업데이트(SQL) 후에 쓸 수 있어요':'저장이 안 됐어요. 다시 눌러 주세요');return}
+    return loadStaff()}
+  if(!b.dataset.c&&!b.dataset.f&&!b.dataset.so&&!b.dataset.rv)return;
   armSound();b.disabled=true;
   try{
     if(b.dataset.c)await api.doneCall(+b.dataset.c);
-    if(b.dataset.f)await api.setStatus(+b.dataset.f,b.dataset.to);
+    if(b.dataset.f)await setSt(+b.dataset.f,b.dataset.to);
+    if(b.dataset.rv){const o=(board.paid||board.orders).find(x=>x.id==b.dataset.rv);await api.setStatus(+b.dataset.rv,b.dataset.to);toast((o?oLabel(o)+' ':'')+'계산 전으로 되돌렸어요')}
     if(b.dataset.so){const m=MENU.find(x=>x.id===b.dataset.so);await api.soldOut(m.id,!m.so);await loadMenus()}
   }catch(err){console.error(err);toast('저장이 안 됐어요. 다시 눌러 주세요')}
   await loadStaff()}
@@ -889,18 +936,18 @@ function tableDlg(no,seat=0){
   const after=async()=>{await loadStaff();tableDlg(no,seat)};
   open(`<h3>${title}</h3><p>${os.length?`주문 ${os.length}건 · 합계 ${won(tot)}`:'지금 들어온 주문이 없어요.'}</p>`+
     cl.map(c=>`<div class="tcall">직원 호출 · ${ago(c.created_at)}<button data-dc="${+c.id}">확인</button></div>`).join('')+
-    os.map(o=>{const srv=o.status==='served';return`<div class="tdo ${srv?'':'new'}"><div class="tdh">${hhmm(o.created_at)} · ${ago(o.created_at)} <span class="pill ${srv?'served':'new'}">${srv?'음식 나감':'새 주문'}</span>${!seat&&o.seat?`<span class="pill served">${+o.seat}번 자리</span>`:''}${isChanged(o)?'<span class="chg">변경됨</span>':''}</div><ul>${o.items.map(i=>`<li><span>${esc(i.name)}</span><span>${+i.qty}개</span></li>`).join('')}</ul><div class="tdf">${won(o.total)}<button class="ed" data-ed2="${+o.id}">수정</button><button data-st="${+o.id}" data-to="${srv?'paid':'served'}">${srv?'계산 완료':'음식 나감'}</button></div></div>`}).join('')+
+    os.map(o=>{const srv=o.status==='served';return`<div class="tdo ${srv?'':'new'}"><div class="tdh">${hhmm(o.created_at)} · ${tick(o.created_at,' 전')} <span class="pill ${srv?'served':'new'}">${srv?'음식 나감':'새 주문'}</span>${!seat&&o.seat?`<span class="pill served">${+o.seat}번 자리</span>`:''}${isChanged(o)?'<span class="chg">변경됨</span>':''}</div><ul>${o.items.map(i=>`<li class="${i.served_at?'sv':''}"><span>${esc(i.name)}${i.served_at?' <em class="svm">나감</em>':''}</span><span>${+i.qty}개</span></li>`).join('')}</ul><div class="tdf">${won(o.total)}<button class="ed" data-ed2="${+o.id}">수정</button>${srv?`<button class="un" data-st="${+o.id}" data-to="new">나감 취소</button>`:''}<button data-st="${+o.id}" data-to="${srv?'paid':'served'}">${srv?'계산 완료':'음식 나감'}</button></div></div>`}).join('')+
     `<button class="go" data-addo>${os.length?'주문 추가로 넣기':'주문 넣기'}</button>${seat||no>50?'':'<button class="ghost" data-split>분할 좌석으로 주문 넣기 (4칸)</button>'}${os.length?'<button class="ghost" data-move>자리 이동 · 합석</button><button class="ghost" data-payall>'+(seat?'이 자리':'이 테이블')+' 모두 계산 완료</button>':''}<button class="ghost">닫기</button>`,
    async ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;
     try{
       if(b.dataset.dc){b.disabled=true;await api.doneCall(+b.dataset.dc);return after()}
-      if(b.dataset.st){b.disabled=true;await api.setStatus(+b.dataset.st,b.dataset.to);return after()}
+      if(b.dataset.st){b.disabled=true;await setSt(+b.dataset.st,b.dataset.to);return after()}
       if(b.dataset.ed2){const o=os.find(x=>x.id==b.dataset.ed2);return o&&editDlg(o)}
       if('addo'in b.dataset)return orderDlg(no,seat);
       if('split'in b.dataset)return orderDlg(no,'pick');
       if('move'in b.dataset)return moveDlg(no,seat,os);
       if('payall'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`한 번 더 누르면 ${won(tot)} 계산 완료`;return}
-        b.disabled=true;for(const o of os)await api.setStatus(o.id,'paid');close();toast(title+' 계산 완료');return loadStaff()}
+        b.disabled=true;const back=os.map(o=>({id:o.id,prev:o.status}));for(const o of os)await api.setStatus(o.id,'paid');close();undoBar(title+' 계산 완료',back);return loadStaff()}
     }catch(e){console.error(e);toast('저장이 안 됐어요. 다시 눌러 주세요');return after()}
     close()})}
 // 직원이 대신 주문 넣기 (포장 · 대기 · 태블릿 없는 자리)
@@ -1189,6 +1236,7 @@ async function route(){const h=location.hash.slice(1),m=/^t(\d{1,2})$/.exec(h);
 const fitTop=()=>document.documentElement.style.setProperty('--th',$('#top').offsetHeight+'px');
 const topRO=new ResizeObserver(fitTop);topRO.observe($('#top'));
 addEventListener('hashchange',route);
+setInterval(()=>{document.querySelectorAll('.tk').forEach(e=>{e.textContent=el(e.dataset.at)+e.dataset.suf;const k=e.closest('.kord');if(k&&!k.classList.contains('cx')){const m=mins(e.dataset.at);k.classList.toggle('late',m>=20);k.classList.toggle('warn',m>=15&&m<20)}})},1000);
 setInterval(()=>{if(view)loadStaff()},LIVE?30000:5000);
 setInterval(()=>{if(!$('#cust').hidden&&!busy)loadMenus().then(renderGrid)},LIVE?120000:30000);
 route();
