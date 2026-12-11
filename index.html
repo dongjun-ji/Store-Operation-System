@@ -726,7 +726,7 @@ function renderCart(){const{n,t}=cartInfo();
   const mb=$('#mBtn');mb.disabled=!n||busy;mb.textContent=n?`${n}개 · ${won(t)} 주문 확인`:'메뉴를 골라 주세요'}
 function renderCust(){renderRail();renderGrid();renderCart()}
 
-let ut;function undoBar(msg,list){const e=$('#undo');e.querySelector('span').textContent=msg;e.hidden=false;clearTimeout(ut);ut=setTimeout(()=>{e.hidden=true},10000);
+let ut;function undoBar(msg,list){const e=$('#undo');e.querySelector('span').textContent=msg;e.hidden=false;clearTimeout(ut);ut=setTimeout(()=>{e.hidden=true},5000);
   e.querySelector('button').onclick=async()=>{clearTimeout(ut);e.hidden=true;try{for(const x of list)await api.setStatus(x.id,x.prev);toast('되돌렸어요')}catch(err){console.error(err);toast('되돌리지 못했어요. 다시 해 주세요')}await loadStaff()}}
 const stName={new:'새 주문',served:'음식 나감',paid:'계산 완료'};
 async function setSt(id,to){const o=(board.orders||[]).find(x=>x.id==id)||(board.paid||[]).find(x=>x.id==id);const prev=o?o.status:null;await api.setStatus(id,to);
